@@ -1,0 +1,158 @@
+{
+  "entities": {
+    "daily_records": {
+      "title": "Daily Records",
+      "description": "Daily ledger records including opening balances, sales, expenses, and closing balance",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string" },
+        "openingCash": { "type": "number" },
+        "openingUpi": { "type": "number" },
+        "openingSaved": { "type": "boolean" },
+        "salesCash": { "type": "number" },
+        "salesUpi": { "type": "number" },
+        "expenses": { "type": "array" },
+        "isFinalSaved": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["date"]
+    },
+    "invoices": {
+      "title": "Invoices",
+      "description": "Table and POS billing invoices",
+      "type": "object",
+      "properties": {
+        "billNo": { "type": "number" },
+        "tokenNo": { "type": "number" },
+        "tableName": { "type": "string" },
+        "grandTotal": { "type": "number" },
+        "status": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["billNo"]
+    },
+    "vendors": {
+      "title": "Vendors",
+      "description": "Cafe vendors and suppliers",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "vendor_purchases": {
+      "title": "Vendor Purchases",
+      "description": "Purchase bills from vendors",
+      "type": "object",
+      "properties": {
+        "vendorId": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "date": { "type": "string" }
+      },
+      "required": ["vendorId"]
+    },
+    "vendor_payments": {
+      "title": "Vendor Payments",
+      "description": "Payments made to vendors",
+      "type": "object",
+      "properties": {
+        "vendorId": { "type": "string" },
+        "amount": { "type": "number" },
+        "date": { "type": "string" }
+      },
+      "required": ["vendorId"]
+    },
+    "tables": {
+      "title": "Tables",
+      "description": "Active POS table states",
+      "type": "object",
+      "properties": {
+        "tableId": { "type": "number" }
+      },
+      "required": ["tableId"]
+    },
+    "counters": {
+      "title": "Counters",
+      "description": "Global counters for bill and token numbers",
+      "type": "object",
+      "properties": {
+        "nextBillNo": { "type": "number" },
+        "nextTokenNo": { "type": "number" }
+      }
+    },
+    "table_sessions": {
+      "title": "Table Sessions",
+      "description": "Active QR table customer sessions for occupancy control",
+      "type": "object",
+      "properties": {
+        "tableId": { "type": "number" },
+        "qrSessionId": { "type": "string" },
+        "status": { "type": "string" },
+        "claimedAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "closedAt": { "type": "string" }
+      },
+      "required": ["tableId", "qrSessionId", "status"]
+    },
+    "qr_orders": {
+      "title": "QR Orders",
+      "description": "Customer self-ordering submissions from table QR codes",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "tableId": { "type": "number" },
+        "source": { "type": "string" },
+        "status": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "specialInstructions": { "type": "string" },
+        "idempotencyToken": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["orderId", "tableId", "status", "items", "subtotal", "idempotencyToken"]
+    }
+  },
+  "firestore": {
+    "/tables/{tableId}": {
+      "schema": { "$ref": "#/entities/tables" },
+      "description": "POS table bill states"
+    },
+    "/table_sessions/{tableDocId}": {
+      "schema": { "$ref": "#/entities/table_sessions" },
+      "description": "Customer QR table sessions"
+    },
+    "/qr_orders/{orderId}": {
+      "schema": { "$ref": "#/entities/qr_orders" },
+      "description": "Customer QR order records"
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/invoices" },
+      "description": "Settled invoice records"
+    },
+    "/daily_records/{date}": {
+      "schema": { "$ref": "#/entities/daily_records" },
+      "description": "Daily accounting records"
+    },
+    "/vendors/{vendorId}": {
+      "schema": { "$ref": "#/entities/vendors" },
+      "description": "Vendor directory"
+    },
+    "/vendor_purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/vendor_purchases" },
+      "description": "Vendor purchases"
+    },
+    "/vendor_payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/vendor_payments" },
+      "description": "Vendor payments"
+    },
+    "/counters/{counterId}": {
+      "schema": { "$ref": "#/entities/counters" },
+      "description": "System sequential counters"
+    }
+  }
+}

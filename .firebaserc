@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "default": "qr-order-c7e95",
+    "production": "qr-order-c7e95",
+    "dev": "molten-caster-4t8c4"
+  }
+}

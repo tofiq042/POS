@@ -1,0 +1,6 @@
+{
+  "name": "Batchelors Cafe - Cash & Expense Manager",
+  "description": "Daily cash and UPI balance manager, sales recorder, expense logger, and Excel exporter for Batchelors Cafe.",
+  "requestFramePermissions": ["usb", "bluetooth"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
